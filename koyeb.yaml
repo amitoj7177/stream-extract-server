@@ -1,0 +1,17 @@
+name: stream-extract-server
+services:
+  - name: web
+    type: web
+    git:
+      repository: github.com/YOUR_GITHUB_USERNAME/stream-extract-server
+      branch: main
+    builder: buildpack
+    run_command: node server.js
+    ports:
+      - port: 3000
+        protocol: http
+    env:
+      - key: PORT
+        value: "3000"
+    instance_types:
+      - type: nano  # free tier: 512MB RAM, 0.1 vCPU, always on
