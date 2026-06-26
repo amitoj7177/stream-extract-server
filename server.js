@@ -188,6 +188,23 @@ async function extractStaggered(imdbId, type, season, episode) {
   });
 }
 
+// ── TMDB Proxy — forwards requests to TMDB on behalf of clients behind ISP blocks ──
+app.get('/tmdb', async (req, res) => {
+  const { path: tmdbPath, ...params } = req.query;
+  if (!tmdbPath) return res.status(400).json({ error: 'path required' });
+  try {
+    const url = new URL(`https://api.themoviedb.org/3${tmdbPath}`);
+    for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+    const r = await fetch(url.toString(), { signal: AbortSignal.timeout(10000) });
+    if (!r.ok) return res.status(r.status).json({ error: `TMDB ${r.status}` });
+    const data = await r.json();
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.json(data);
+  } catch (e) {
+    res.status(502).json({ error: e.message });
+  }
+});
+
 // ── API ───────────────────────────────────────────────────────────────────────
 app.get('/extract', async (req, res) => {
   const { imdb_id, type = 'movie', season = '0', episode = '0' } = req.query;
