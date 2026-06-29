@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: stream-extract-server
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node proxy.js
+    envVars:
+      - key: PORT
+        value: 10000

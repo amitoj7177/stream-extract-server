@@ -4,7 +4,7 @@
     "builder": "NIXPACKS"
   },
   "deploy": {
-    "startCommand": "node server.js",
+    "startCommand": "node proxy.js",
     "healthcheckPath": "/health",
     "restartPolicyType": "ON_FAILURE"
   }
